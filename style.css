@@ -1,0 +1,1283 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f5f7fa;
+    color: #263746;
+}
+
+h1 {
+    background-color: #ffffff;
+    padding: 24px;
+    margin: 0;
+    color: #235575;
+    border-bottom: 3px solid #235575;
+}
+
+p {
+    padding: 24px;
+    line-height: 1.8;
+}
+#chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 24px;
+    background: #235575;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#chat-window {
+    position: fixed;
+    bottom: 95px;
+    right: 20px;
+    width: 480px;
+    max-width: calc(100% - 40px);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #0003;
+    overflow: hidden;
+    display: none;
+}
+
+.chat-header {
+    background: #235575;
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#chat-messages {
+    height: 420px;
+    max-height: 55vh;
+    padding: 15px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.ai-message {
+    background: #edf2f6;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+    border-top: 1px solid #ddd;
+}
+
+#message-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#send-button {
+    background: #235575;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+}
+.user-message {
+    background: #235575;
+    color: white;
+    padding: 12px;
+    border-radius: 10px 10px 0 10px;
+    margin: 10px 0 10px auto;
+    width: fit-content;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+}
+.document-card {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: white;
+    color: #235575;
+    border: 1px solid #b5cad8;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+#document-window {
+    width: 560px;
+    max-width: 85%;
+    max-height: 80%;
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    color: #263746;
+    overflow: auto;
+}
+
+#document-window::backdrop {
+    background: #0008;
+}
+
+#document-content pre {
+    background: #edf2f6;
+    padding: 15px;
+    overflow-x: auto;
+}
+#document-content p {
+    padding: 0;
+    line-height: 1.8;
+}
+
+.training-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.training-table th {
+    background: #235575;
+    color: white;
+}
+
+.training-table th,
+.training-table td {
+    border: 1px solid #ced8df;
+    padding: 10px 6px;
+    text-align: center;
+}
+
+.training-table tr:nth-child(even) {
+    background: #f0f5f8;
+}
+
+.training-note {
+    background: #fff4dc;
+    border-left: 4px solid #daa849;
+    padding: 12px;
+    margin: 15px 0;
+}
+
+#document-content h3 {
+    color: #235575;
+    border-bottom: 1px solid #ced8df;
+    padding-bottom: 8px;
+    margin-top: 28px;
+}
+
+#document-content details {
+    background: #edf2f6;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+#document-content summary {
+    cursor: pointer;
+}
+#chat-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px 8px 8px;
+    background: #ffffff;
+    color: #235575;
+    box-shadow: 0 3px 15px #0002;
+}
+
+#chat-toggle img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+#chat-messages {
+    height: 420px;
+    max-height: 50vh;
+    padding: 15px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+#document-window {
+    padding: 0;
+    overflow: hidden;
+}
+
+#document-window[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #d4dfe7;
+    color: #235575;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+#document-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #edf2f6;
+    color: #235575;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#document-close:hover {
+    background: #d5e4ed;
+}
+
+.document-body {
+    padding: 20px;
+    overflow-y: auto;
+    min-height: 0;
+}
+/* サイトヘッダー */
+.site-header {
+    background: white;
+    padding: 24px;
+}
+
+.site-header h1 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 28px;
+    color: #235575;
+}
+
+.site-header span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #728492;
+}
+
+/* ナビゲーションバー */
+.navigation {
+    display: flex;
+    justify-content: center;
+    background: #235575;
+    overflow-x: auto;
+}
+
+.nav-button {
+    flex: 1;
+    padding: 16px 12px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: #346783;
+}
+
+.nav-button.active {
+    background: #427994;
+    box-shadow: inset 0 -3px 0 #a9d6ec;
+}
+
+/* ページ本文 */
+.page {
+    padding: 24px;
+}
+
+.page h2 {
+    color: #235575;
+}
+
+.page p {
+    padding: 0;
+}
+
+.page[hidden] {
+    display: none;
+}
+
+/* トップ画像 */
+.hero-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+/* お知らせ欄 */
+.news-section {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 35px;
+}
+
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #235575;
+    padding-bottom: 12px;
+}
+
+.news-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.news-header span {
+    color: #728492;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* お知らせの各項目 */
+.news-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #dce4ea;
+}
+
+.news-item h3 {
+    color: #235575;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.news-item p {
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #526575;
+}
+
+/* 分類ラベル */
+.news-tag {
+    display: inline-block;
+    background: #e3edf5;
+    color: #235575;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.news-tag.restoration {
+    background: #e4f0e8;
+    color: #45745a;
+}
+
+.news-tag.history {
+    background: #eee8f5;
+    color: #786397;
+}
+
+/* メモちゃんのコメント */
+.memo-comment {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #edf5fa;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.memo-comment img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.memo-comment strong {
+    color: #235575;
+}
+
+.memo-comment p {
+    font-size: 14px;
+    padding: 0;
+    margin: 6px 0 0;
+}
+.section-subtitle {
+    color: #728492;
+    font-size: 12px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #235575;
+}
+
+.info-panel,
+.researcher-card,
+.record-card {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #dce4ea;
+    box-sizing: border-box;
+}
+
+.info-panel h3,
+.researcher-card h3,
+.record-card h3 {
+    color: #235575;
+    margin: 12px 0;
+}
+
+.activity-grid,
+.researcher-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 30px;
+}
+
+.info-table th,
+.info-table td {
+    padding: 15px;
+    border: 1px solid #dce4ea;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.info-table th {
+    width: 30%;
+    background: #edf2f6;
+    color: #235575;
+}
+
+.researcher-role {
+    background: #e3edf5;
+    color: #235575;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.researcher-card small,
+.record-card small {
+    color: #728492;
+}
+
+.researcher-card p,
+.record-card p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.record-card {
+    margin-bottom: 16px;
+}
+
+.record-status {
+    display: inline-block;
+    background: #e4f0e8;
+    color: #45745a;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.record-status.partial {
+    background: #fff3dd;
+    color: #88632d;
+}
+
+.record-button {
+    display: block;
+    margin-left: auto;
+    padding: 10px 15px;
+    background: #edf2f6;
+    color: #235575;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.record-button:hover {
+    background: #dce9f2;
+}
+.site-footer {
+    background: #e5ebf0;
+    color: #526575;
+    padding: 24px 24px 100px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.site-footer p {
+    padding: 0;
+}
+
+.site-footer hr {
+    border: none;
+    border-top: 1px solid #cbd6de;
+}
+/* ===== 研究記録 ===== */
+
+.record-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e5eef4;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+    color: #20536d;
+}
+
+.record-summary strong {
+    font-size: 22px;
+}
+
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.record-card {
+    background: white;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.record-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.record-top small {
+    color: #71808b;
+    letter-spacing: 1px;
+}
+
+.record-status {
+    background: #edf0f2;
+    color: #687681;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.record-card h3 {
+    color: #20536d;
+    font-size: 18px;
+    margin: 20px 0 12px;
+}
+
+.record-card p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.record-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px;
+    background: #e8eff4;
+    color: #20536d;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.record-card p:last-of-type {
+    margin-bottom: 20px;
+}
+
+/* ロック解除後 */
+
+.record-card.unlocked {
+    border-color: #9bc5b2;
+}
+
+.unlocked .record-status {
+    background: #e1f2e8;
+    color: #367354;
+}
+
+.unlocked .record-button {
+    background: #20536d;
+    color: white;
+}
+/* ===== 閲覧資料室 ===== */
+
+.archive-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.archive-filter {
+    background: white;
+    color: #20536d;
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.archive-filter.active {
+    background: #20536d;
+    color: white;
+    border-color: #20536d;
+}
+
+#archive-list {
+    display: grid;
+    gap: 12px;
+}
+
+.archive-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    background: white;
+    color: #263e4b;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.archive-item:hover {
+    background: #edf4f8;
+}
+
+.archive-icon {
+    font-size: 28px;
+}
+
+.archive-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.archive-info small {
+    display: block;
+    color: #71808b;
+    margin-bottom: 7px;
+}
+
+.archive-info strong {
+    display: block;
+    color: #20536d;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.archive-arrow {
+    color: #20536d;
+    font-size: 24px;
+}
+
+.archive-empty {
+    text-align: center;
+    background: white;
+    border: 1px dashed #c9d6df;
+    border-radius: 10px;
+    padding: 40px 20px;
+    color: #71808b;
+}
+/* ===== 研究者プロフィール写真 ===== */
+
+.researcher-photo {
+    display: block;
+    width: 140px;
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 6px;
+    margin: 0 auto 20px;
+    background: #e5eef4;
+    border: 1px solid #dce3e8;
+}
+#reset-progress {
+    margin-top: 20px;
+    padding: 8px 14px;
+    background: transparent;
+    color: #71808b;
+    border: 1px solid #b8c5ce;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+#reset-dialog {
+    width: 85%;
+    max-width: 440px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    background: white;
+    color: #293944;
+    box-shadow: 0 10px 40px #0003;
+}
+
+#reset-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#reset-dialog h2 {
+    color: #20516b;
+    margin-top: 0;
+}
+
+#reset-dialog small {
+    color: #b45151;
+}
+
+.reset-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.reset-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#reset-cancel {
+    background: #edf1f4;
+    color: #405564;
+}
+
+#reset-confirm {
+    background: #b45151;
+    color: white;
+}
+/* ========================================
+   スマホ・タブレット・PC対応
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+.navigation {
+    justify-content: flex-start;
+    scrollbar-width: thin;
+}
+
+.document-body,
+.info-panel,
+.researcher-card,
+.record-card,
+.archive-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#document-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+#document-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+#chat-window {
+    z-index: 1100;
+}
+
+#chat-toggle {
+    z-index: 1000;
+}
+
+.ai-message,
+.user-message {
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   PC用
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .site-header {
+        padding: 32px 40px;
+    }
+
+    .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 35px 40px;
+    }
+
+    .hero-image {
+        height: 360px;
+    }
+
+    .researcher-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .record-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    #document-window {
+        width: 800px;
+        max-width: 90%;
+    }
+
+    #chat-window {
+        width: 480px;
+    }
+
+}
+
+/* ========================================
+   スマートフォン用
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    /* ヘッダー */
+
+    .site-header {
+        padding: 20px 16px;
+    }
+
+    .site-header h1 {
+        font-size: 23px;
+    }
+
+    .site-header span {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    /* ナビゲーション */
+
+    .navigation {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .nav-button {
+        flex: 0 0 auto;
+        padding: 14px 16px;
+        font-size: 13px;
+        min-height: 44px;
+    }
+
+    /* ページ本文 */
+
+    .page {
+        padding: 18px 14px;
+    }
+
+    .page h2 {
+        font-size: 21px;
+        line-height: 1.5;
+    }
+
+    .hero-image {
+        height: 190px;
+        border-radius: 8px;
+    }
+
+    /* お知らせ */
+
+    .news-section {
+        padding: 16px;
+        margin-top: 24px;
+    }
+
+    .news-header {
+        gap: 8px;
+    }
+
+    .news-header h2 {
+        font-size: 18px;
+    }
+
+    .news-header span {
+        font-size: 10px;
+    }
+
+    .news-item h3 {
+        font-size: 15px;
+    }
+
+    /* MEMOからのコメント */
+
+    .memo-comment {
+        padding: 12px;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .memo-comment img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .memo-comment p {
+        font-size: 13px;
+    }
+
+    /* 管理局概要 */
+
+    .activity-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .info-panel {
+        padding: 16px;
+    }
+
+    .info-table {
+        font-size: 12px;
+    }
+
+    .info-table th,
+    .info-table td {
+        padding: 10px 8px;
+    }
+
+    /* 研究者一覧 */
+
+    .researcher-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .researcher-card {
+        padding: 12px;
+    }
+
+    .researcher-card h3 {
+        font-size: 17px;
+    }
+
+    .researcher-card p {
+        font-size: 12px;
+    }
+
+    .researcher-photo {
+        width: 100%;
+        max-width: 140px;
+        margin-bottom: 12px;
+    }
+
+    .researcher-role {
+        display: inline-block;
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+
+    /* 研究記録 */
+
+    .record-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .record-card {
+        padding: 16px;
+    }
+
+    .record-summary {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .record-summary strong {
+        font-size: 18px;
+        white-space: nowrap;
+    }
+
+    .record-button {
+        min-height: 44px;
+    }
+
+    /* 閲覧資料室 */
+
+    .archive-filters {
+        gap: 6px;
+    }
+
+    .archive-filter {
+        padding: 9px 11px;
+        font-size: 12px;
+        min-height: 36px;
+    }
+
+    .archive-item {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+
+    .archive-icon {
+        font-size: 23px;
+        flex-shrink: 0;
+    }
+
+    .archive-info strong {
+        font-size: 14px;
+    }
+
+    .archive-info small {
+        font-size: 10px;
+    }
+
+    .archive-arrow {
+        flex-shrink: 0;
+    }
+
+    /* MEMO起動ボタン */
+
+    #chat-toggle {
+        right: 12px;
+        bottom: 12px;
+        bottom: calc(
+            12px + env(safe-area-inset-bottom)
+        );
+
+        padding: 6px 14px 6px 6px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    #chat-toggle img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* MEMOチャット画面 */
+
+    #chat-window {
+        left: 8px;
+        right: 8px;
+        bottom: 75px;
+
+        width: auto;
+        max-width: none;
+
+        border-radius: 12px;
+    }
+
+    .chat-header {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    #chat-close {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    #chat-messages {
+        height: 55vh;
+        max-height: calc(100vh - 230px);
+        max-height: calc(100dvh - 230px);
+        padding: 10px;
+    }
+
+    .ai-message,
+    .user-message {
+        font-size: 13px;
+        line-height: 1.7;
+        padding: 10px;
+    }
+
+    .document-card {
+        font-size: 12px;
+        padding: 12px;
+        min-height: 44px;
+    }
+
+    .chat-input {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    #message-input {
+        font-size: 16px;
+        padding: 10px;
+        width: 0;
+    }
+
+    #send-button {
+        min-height: 44px;
+        flex-shrink: 0;
+        padding: 10px 14px;
+    }
+
+    /* 資料閲覧画面 */
+
+    #document-window {
+        width: calc(100% - 20px);
+        max-width: none;
+        max-height: 88vh;
+        max-height: 88dvh;
+        margin: auto;
+        border-radius: 12px;
+    }
+
+    .document-header {
+        padding: 10px 14px;
+    }
+
+    .document-body {
+        padding: 16px;
+    }
+
+    #document-title {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    #document-content {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    #document-content h3 {
+        font-size: 17px;
+    }
+
+    #document-content pre {
+        font-size: 12px;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+    }
+
+    /* 研修資料内の表 */
+
+    .training-table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: 12px;
+    }
+
+    .training-table th,
+    .training-table td {
+        padding: 8px 6px;
+    }
+
+    .training-note {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    /* フッター */
+
+    .site-footer {
+        padding: 20px 16px 100px;
+        font-size: 11px;
+    }
+
+    #reset-progress {
+        min-height: 40px;
+    }
+
+}
+
+/* ========================================
+   特に小さいスマートフォン
+======================================== */
+
+@media (max-width: 360px) {
+
+    .site-header h1 {
+        font-size: 20px;
+    }
+
+    .researcher-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .researcher-photo {
+        max-width: 150px;
+    }
+
+    .record-top {
+        flex-wrap: wrap;
+    }
+
+    .document-body {
+        padding: 12px;
+    }
+
+}
